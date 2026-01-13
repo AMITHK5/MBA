@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhanvantri Hospital Service Quality Survey</title>
+    <style>
+        :root {
+            --primary-color: #800000; /* Maroon for IIM style */
+            --secondary-color: #f8f9fa;
+            --accent-color: #e67e22;
+            --text-color: #333;
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #e9ecef;
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .assignment-details {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: var(--border-radius);
+            padding: 15px;
+            margin: 20px auto;
+            text-align: left;
+            font-size: 0.9em;
+            max-width: 90%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .assignment-details div {
+            margin-bottom: 5px;
+        }
+        
+        @media (max-width: 600px) {
+            .assignment-details {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .construct-section {
+            background: #fff;
+            margin-bottom: 30px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .construct-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .variable-block {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .variable-block:last-child {
+            border-bottom: none;
+        }
+
+        .variable-label {
+            display: inline-block;
+            background-color: #eee;
+            color: #555;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .question-text {
+            font-size: 1.05em;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .likert-scale {
+            display: flex;
+            justify-content: space-between;
+            background-color: #fcfcfc;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #f0f0f0;
+        }
+
+        .likert-option {
+            text-align: center;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .likert-option input {
+            display: block;
+            margin: 0 auto 5px auto;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+
+        .likert-option label {
+            font-size: 0.8em;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-submit:hover {
+            background-color: #600000;
+        }
+
+        /* Modal for submission feedback */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            max-width: 500px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .close-btn {
+            background-color: #666;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .likert-scale {
+                flex-direction: column;
+            }
+            .likert-option {
+                display: flex;
+                align-items: center;
+                margin-bottom: 8px;
+            }
+            .likert-option input {
+                margin: 0 10px 0 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Dhanvantri Hospital Feedback</h1>
+        <div class="subtitle">Service Quality Assessment Survey</div>
+        
+        <div class="assignment-details">
+            <div><strong>College:</strong> IIM Bodh Gaya</div>
+            <div><strong>Subject:</strong> Research Methodology for Healthcare</div>
+            <div><strong>Generated by:</strong> Amith K (Roll No: HHM/1009/03)</div>
+            <div><strong>Professor:</strong> Prof. Raghunathan Krishankumar</div>
+        </div>
+
+        <p style="font-size: 0.9em; margin-top: 10px; color: #555;">
+            This survey evaluates the healthcare services provided at the IIM Bodh Gaya campus hospital. 
+            <br><strong>Scales:</strong> 1 (Lowest) to 5 (Highest).
+        </p>
+    </header>
+
+    <form id="surveyForm" onsubmit="handleSubmit(event)">
+
+        <!-- Construct 1: Tangibles -->
+        <div class="construct-section">
+            <div class="construct-header">1. Tangibles (Infrastructure)</div>
+            
+            <!-- Variable 1 -->
+            <div class="variable-block">
+                <span class="variable-label">Var 1: Physical Facility</span>
+                <div class="question-text">1. The hospital premises are clean, well-lit, and hygienic.</div>
+                <div class="likert-scale">
+                    <div class="likert-option"><input type="radio" name="c1v1" value="1" required><label>Strongly Disagree</label></div>
+                    <div class="likert-option"><input type="radio" name="c1v1" value="2"><label>Disagree</label></div>
+                    <div class="likert-option"><input type="radio" name="c1v1" value="3"><label>Neutral</label></div>
+                    <div class="likert-option"><input type="radio" name="c1v1" value="4"><label>Agree</label></div>
+                    <div class="likert-option"><input type="radio" name="c1v1" value="5"><label>Strongly Agree</label></div>
+                </div>
+            </div>
+
+            <!-- Variable 2 -->
+            <div class="variable-block">
+                <span class="variable-label">Var 2: Equipment</span>
+                <div class="question-text">2. The medical equipment appears to be modern and well-maintained.</div>
+                <div class="likert-scale">
+                    <div class="likert-option"><input type="radio" name="c1v2" value="1" required><label>Strongly Disagree</label></div>
+                    <div class="likert-option"><input type="radio" name="c1v2" value="2"><label>Disagree</label></div>
+                    <div class="likert-option"><input type="radio" name="c1v2" value="3"><label>Neutral</label></div>
+                    <div class="likert-option"><input type="radio" name="c1v2" value="4"><label>Agree</label></div>
+                    <div class="likert-option"><input type="radio" name="c1v2" value="5"><label>Strongly Agree</label></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Construct 2: Reliability -->
+        <div class="construct-section">
+            <div class="construct-header">2. Reliability</div>
+            
+            <!-- Variable 3 -->
+            <div class="variable-block">
+                <span class="variable-label">Var 3: Diagnosis Accuracy</span>
+                <div class="question-text">3. The doctors accurately diagnose health issues on the first visit.</div>
+                <div class="likert-scale">
+                    <div class="likert-option"><input type="radio" name="c2v3" value="1" required><label>Never</label></div>
+                    <div class="likert-option"><input type="radio" name="c2v3" value="2"><label>Rarely</label></div>
+                    <div class="likert-option"><input type="radio" name="c2v3" value="3"><label>Sometimes</label></div>
+                    <div class="likert-option"><input type="radio" name="c2v3" value="4"><label>Often</label></div>
+                    <div class="likert-option"><input type="radio" name="c2v3" value="5"><label>Always</label></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Construct 3: Responsiveness -->
+        <div class="construct-section">
+            <div class="construct-header">3. Responsiveness</div>
+            
+            <!-- Variable 4 -->
+            <div class="variable-block">
+                <span class="variable-label">Var 4: Service Speed</span>
+                <div class="question-text">4. Staff responds promptly to my requests for assistance.</div>
+                <div class="likert-scale">
+                    <div class="likert-option"><input type="radio" name="c3v4" value="1" required><label>Strongly Disagree</label></div>
+                    <div class="likert-option"><input type="radio" name="c3v4" value="2"><label>Disagree</label></div>
+                    <div class="likert-option"><input type="radio" name="c3v4" value="3"><label>Neutral</label></div>
+                    <div class="likert-option"><input type="radio" name="c3v4" value="4"><label>Agree</label></div>
+                    <div class="likert-option"><input type="radio" name="c3v4" value="5"><label>Strongly Agree</label></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Construct 4: Assurance -->
+        <div class="construct-section">
+            <div class="construct-header">4. Assurance</div>
+            
+            <!-- Variable 5 -->
+            <div class="variable-block">
+                <span class="variable-label">Var 5: Medical Competence</span>
+                <div class="question-text">5. I feel safe and confident in the medical advice provided by the doctors.</div>
+                <div class="likert-scale">
+                    <div class="likert-option"><input type="radio" name="c4v5" value="1" required><label>Strongly Disagree</label></div>
+                    <div class="likert-option"><input type="radio" name="c4v5" value="2"><label>Disagree</label></div>
+                    <div class="likert-option"><input type="radio" name="c4v5" value="3"><label>Neutral</label></div>
+                    <div class="likert-option"><input type="radio" name="c4v5" value="4"><label>Agree</label></div>
+                    <div class="likert-option"><input type="radio" name="c4v5" value="5"><label>Strongly Agree</label></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Construct 5: Empathy -->
+        <div class="construct-section">
+            <div class="construct-header">5. Empathy</div>
+            
+            <!-- Variable 6 -->
+            <div class="variable-block">
+                <span class="variable-label">Var 6: Patient Interaction</span>
+                <div class="question-text">6. The doctor gives me individual attention and listens patiently.</div>
+                <div class="likert-scale">
+                    <div class="likert-option"><input type="radio" name="c5v6" value="1" required><label>Strongly Disagree</label></div>
+                    <div class="likert-option"><input type="radio" name="c5v6" value="2"><label>Disagree</label></div>
+                    <div class="likert-option"><input type="radio" name="c5v6" value="3"><label>Neutral</label></div>
+                    <div class="likert-option"><input type="radio" name="c5v6" value="4"><label>Agree</label></div>
+                    <div class="likert-option"><input type="radio" name="c5v6" value="5"><label>Strongly Agree</label></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Construct 6: Accessibility -->
+        <div class="construct-section">
+            <div class="construct-header">6. Accessibility</div>
+            
+            <!-- Variable 7 -->
+            <div class="variable-block">
+                <span class="variable-label">Var 7: Operational Hours</span>
+                <div class="question-text">7. The hospital opening hours are convenient for students.</div>
+                <div class="likert-scale">
+                    <div class="likert-option"><input type="radio" name="c6v7" value="1" required><label>Strongly Disagree</label></div>
+                    <div class="likert-option"><input type="radio" name="c6v7" value="2"><label>Disagree</label></div>
+                    <div class="likert-option"><input type="radio" name="c6v7" value="3"><label>Neutral</label></div>
+                    <div class="likert-option"><input type="radio" name="c6v7" value="4"><label>Agree</label></div>
+                    <div class="likert-option"><input type="radio" name="c6v7" value="5"><label>Strongly Agree</label></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Construct 7: Pharmacy Services -->
+        <div class="construct-section">
+            <div class="construct-header">7. Pharmacy Services</div>
+            
+            <!-- Variable 8 -->
+            <div class="variable-block">
+                <span class="variable-label">Var 8: Medicine Stock</span>
+                <div class="question-text">8. How often are the prescribed medicines available in the hospital dispensary?</div>
+                <div class="likert-scale">
+                    <div class="likert-option"><input type="radio" name="c7v8" value="1" required><label>Never</label></div>
+                    <div class="likert-option"><input type="radio" name="c7v8" value="2"><label>Rarely</label></div>
+                    <div class="likert-option"><input type="radio" name="c7v8" value="3"><label>Sometimes</label></div>
+                    <div class="likert-option"><input type="radio" name="c7v8" value="4"><label>Often</label></div>
+                    <div class="likert-option"><input type="radio" name="c7v8" value="5"><label>Always</label></div>
+                </div>
+            </div>
+             <!-- Variable 9 -->
+             <div class="variable-block">
+                <span class="variable-label">Var 9: Pharmacist Support</span>
+                <div class="question-text">9. The pharmacist clearly explains the dosage instructions.</div>
+                <div class="likert-scale">
+                    <div class="likert-option"><input type="radio" name="c7v9" value="1" required><label>Strongly Disagree</label></div>
+                    <div class="likert-option"><input type="radio" name="c7v9" value="2"><label>Disagree</label></div>
+                    <div class="likert-option"><input type="radio" name="c7v9" value="3"><label>Neutral</label></div>
+                    <div class="likert-option"><input type="radio" name="c7v9" value="4"><label>Agree</label></div>
+                    <div class="likert-option"><input type="radio" name="c7v9" value="5"><label>Strongly Agree</label></div>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-submit">Submit Assessment</button>
+    </form>
+</div>
+
+<!-- Simple Modal for "Interactive" Feedback -->
+<div id="thankYouModal" class="modal">
+    <div class="modal-content">
+        <h2 style="color: #27ae60;">Submission Successful!</h2>
+        <p>Thank you for participating in this research study.</p>
+        <p>Your responses regarding Dhanvantri Hospital have been recorded.</p>
+        <button class="close-btn" onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<script>
+    function handleSubmit(event) {
+        event.preventDefault();
+        // Here you would typically send data to a backend
+        // For the assignment demo, we show the modal
+        document.getElementById('thankYouModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('thankYouModal').style.display = 'none';
+        document.getElementById('surveyForm').reset();
+        window.scrollTo(0,0);
+    }
+</script>
+
+</body>
+</html>
